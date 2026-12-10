@@ -1,0 +1,7 @@
+- The original city lookup was case-sensitive. Partial fixes covered two Bangalore spellings.
+- The original experience parser took the last number. The workspace already had the minimum-number fix.
+- The original duplicate key was case-sensitive. The workspace already lowercased company, title, and city.
+- City aliases now use case-folded keys. Duplicate identity still uses company, title, and city, so URL tracking never affects it.
+- Added newest-first search, a FastAPI endpoint, and tests. Search keeps the first record for each duplicate key.
+- Kept the bundled JSON as storage and avoided adding a database or URL rewriting.
+- Data loads once at API startup. Editing the JSON requires a server restart to refresh results.
