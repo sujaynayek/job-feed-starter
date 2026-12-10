@@ -196,3 +196,229 @@ After completing the implementation, provide:
 11. A short explanation of the important code that I should understand for the live interview.
 
 Work directly on the repository files. Do not just provide code snippets or a theoretical implementation plan. Inspect, implement, test and verify the work.
+
+---
+
+## Final code review and submission audit prompt
+
+Act as a senior Python backend engineer performing the final code review and submission-readiness audit of my `job-feed-starter` hiring assessment.
+
+The core Backend track implementation is complete. All 13 manual API verification scenarios have passed. Do not rebuild the project or introduce unnecessary features.
+
+Your objective is to polish the existing code, file structure, documentation and testing according to the original hiring requirements.
+
+## 1. Review the original requirements
+
+Read ISSUE.md, README.md and the complete repository before making changes.
+
+The mandatory requirements are:
+
+- Fix the three original bugs without modifying the original tests.
+- Preserve all original function names and signatures.
+- Implement `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py`.
+- Expose `GET /jobs?city=Pune&q=analyst`.
+- Return JSON sorted newest first.
+- Write NOTES.md with a maximum of 10 lines.
+- Prepare the project for a public GitHub repository.
+- Make the backend deployment-ready.
+- Disclose actual AI prompts used during development.
+
+We selected the Backend track. Do not implement the Frontend track.
+
+## 2. Code quality and polishing
+
+Review all Python source files and improve them only where necessary.
+
+- Follow PEP 8 conventions.
+- Maintain consistent indentation, spacing and blank lines.
+- Organise imports correctly.
+- Use clear and descriptive variable names.
+- Add concise, useful docstrings where appropriate.
+- Remove unused imports, variables, redundant comments and dead code.
+- Use appropriate type hints without overcomplicating the implementation.
+- Keep business logic separate from HTTP endpoint logic.
+- Preserve existing behaviour and backward compatibility.
+- Do not rename existing public functions.
+- Do not change the original tests.
+- Avoid unnecessary abstractions, classes, services or design patterns.
+
+The code should look like a practical, well-written junior developer's submission that I can understand and modify during a live interview.
+
+## 3. Verify business logic
+
+Review the following functions carefully:
+
+- load()
+- normalize_city()
+- min_years()
+- is_fresher()
+- dedupe()
+- fresher_feed()
+- search()
+
+Verify:
+
+- Case-insensitive city aliases.
+- Correct minimum experience extraction.
+- Correct handling of fresher and internship posts.
+- Case-insensitive duplicate detection.
+- Preservation of the intended duplicate identity rules.
+- Case-insensitive partial title searching.
+- Combined city and role filtering.
+- Default fresher-only behaviour.
+- `fresher_only=False` returns all experience levels, not exclusively experienced jobs.
+- Empty search results.
+- Newest-first sorting using the actual dataset's date format.
+- No unintended mutation of input data.
+
+Do not introduce speculative changes just to anticipate hidden tests. Make changes only when supported by the requirements or a demonstrated bug.
+
+## 4. Review the API
+
+Review `jobfeed/api.py`.
+
+Ensure the following endpoints work correctly:
+
+- GET /jobs
+- GET /jobs?city=Pune
+- GET /jobs?q=analyst
+- GET /jobs?city=Pune&q=analyst
+- GET /jobs?fresher_only=true
+- GET /jobs?fresher_only=false
+- GET /health
+- GET /docs
+
+Ensure that:
+
+- Query parameters are handled correctly.
+- Invalid boolean parameters return appropriate validation errors.
+- No matching jobs returns HTTP 200 with an empty JSON array.
+- The dataset path works independently of the current working directory.
+- The API is suitable for deployment on Render.
+- Business logic is not duplicated inside API endpoints.
+
+Do not add unnecessary endpoints, authentication, databases, caching, Docker or frontend functionality.
+
+## 5. Clean the repository structure
+
+Review the complete file and folder structure.
+
+Keep it minimal and appropriate for a small Python backend assignment.
+
+- Preserve the original dataset and mandatory repository files.
+- Preserve all original tests.
+- Remove only confirmed unnecessary temporary files or generated development artifacts.
+- Do not delete my virtual environment or unrelated personal files.
+- Ensure `.venv`, `__pycache__`, `.pytest_cache`, `.env` and other local artifacts are excluded through `.gitignore`.
+- Ensure there are no credentials, secrets, unnecessary dependencies or machine-specific paths.
+- Avoid creating additional directories unless genuinely required.
+
+## 6. Polish README.md
+
+Make README.md concise, professional and easy for a reviewer to follow.
+
+Include:
+
+- Project overview.
+- Selected track: Backend.
+- Original bugs and implemented fixes.
+- Features.
+- Technology stack.
+- Project structure.
+- Python version requirements.
+- Virtual environment setup for Windows and Linux/macOS.
+- Dependency installation.
+- Commands to run tests.
+- Commands to start the server.
+- API endpoint examples.
+- Swagger documentation URL.
+- Deployment instructions for Render.
+- Known limitations.
+
+Use commands that actually match the repository.
+
+Do not include fabricated deployment URLs, performance claims, test results or features.
+
+## 7. Review NOTES.md
+
+Ensure NOTES.md contains no more than 10 physical lines.
+
+It must honestly explain:
+
+- What broke.
+- What was changed.
+- What was deliberately discarded or avoided.
+- Any relevant limitations.
+
+Keep it natural, concise and factual. Preserve the distinction between fixes I made manually and changes made with AI assistance.
+
+## 8. Review PROMPTS.md
+
+The hiring team explicitly allows AI assistance but requires disclosure of prompts.
+
+- Preserve all previously recorded actual prompts.
+- Append this final polishing prompt.
+- Include any additional prompts available in the current conversation.
+- Do not fabricate missing prompts.
+- Do not remove evidence of AI assistance.
+- Clearly identify any earlier prompts that still need to be added manually.
+
+## 9. Review dependencies
+
+Verify requirements.txt contains all dependencies required to run the application and execute its tests.
+
+Check compatibility with the current Python environment and the intended deployment environment.
+
+Avoid unnecessary packages. Use compatible dependency versions and ensure a fresh installation works.
+
+Do not introduce a new dependency manager.
+
+## 10. Final verification
+
+Run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -v
+```
+
+Verify:
+
+- All three original tests pass.
+- All additional tests pass.
+- Original test files remain unchanged.
+- Original public function names and signatures remain unchanged.
+- The API starts successfully.
+- All required API behaviours work.
+- NOTES.md contains no more than 10 lines.
+- Documentation commands are accurate.
+- No sensitive or generated files will be committed.
+
+If Git metadata exists, review Git status and Git diff. Otherwise, report that Git-based comparison is unavailable.
+
+Do not claim successful verification unless you actually performed it.
+
+## 11. Final report
+
+After completing the audit and necessary improvements, provide:
+
+1. Final repository structure.
+2. List of modified files.
+3. Explanation of each improvement.
+4. Actual test results.
+5. API verification results.
+6. Original hiring requirements compliance checklist.
+7. Remaining limitations.
+8. Exact GitHub publishing commands.
+9. Exact Render deployment configuration.
+10. Final submission-readiness status.
+
+Do not push to GitHub or deploy externally without my approval.
+
+Important: This is a small hiring assignment, not an enterprise production system. Prioritise correctness, simplicity, readability and honest documentation. If something already works correctly, leave it unchanged.
+
+Work directly on the repository files and complete the final audit.
+
+---
+
+These are the two substantive prompts available in this conversation. No specific missing prompt was identified. Any earlier prompts used elsewhere must be added manually.

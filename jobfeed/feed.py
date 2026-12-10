@@ -39,11 +39,15 @@ def is_fresher(job):
 
 
 def dedupe(jobs):
-    """Keep the first post for each case-insensitive company, title, and city."""
+    """Keep the first post per company, title, and city, ignoring case."""
     seen = set()
     unique_jobs = []
     for job in jobs:
-        key = (job["company"].lower(), job["title"].lower(), job["city"].lower())
+        key = (
+            job["company"].lower(),
+            job["title"].lower(),
+            job["city"].lower(),
+        )
         if key not in seen:
             seen.add(key)
             unique_jobs.append(job)
@@ -64,7 +68,9 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
     feed = (
         fresher_feed(jobs)
         if fresher_only
-        else [dict(job, city=normalize_city(job["city"])) for job in dedupe(jobs)]
+        else [
+            dict(job, city=normalize_city(job["city"])) for job in dedupe(jobs)
+        ]
     )
     target_city = normalize_city(city).casefold() if city is not None else None
     title_query = role_contains.casefold() if role_contains is not None else ""
@@ -74,4 +80,6 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
         if (target_city is None or job["city"].casefold() == target_city)
         and title_query in job["title"].casefold()
     ]
-    return sorted(matches, key=lambda job: job.get("posted_on") or "", reverse=True)
+    return sorted(
+        matches, key=lambda job: job.get("posted_on") or "", reverse=True
+    )

@@ -16,7 +16,7 @@ def get_jobs(
     city: str | None = None,
     q: str | None = None,
     fresher_only: bool = True,
-) -> list[dict[str, str]]:
+) -> list[dict]:
     """Return jobs that match the supplied filters."""
     return search(JOBS, city=city, role_contains=q, fresher_only=fresher_only)
 

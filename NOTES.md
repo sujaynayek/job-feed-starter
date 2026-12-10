@@ -1,7 +1,6 @@
-- The original city lookup was case-sensitive. Partial fixes covered two Bangalore spellings.
-- The original experience parser took the last number. The workspace already had the minimum-number fix.
-- The original duplicate key was case-sensitive. The workspace already lowercased company, title, and city.
-- City aliases now use case-folded keys. Duplicate identity still uses company, title, and city, so URL tracking never affects it.
-- Added newest-first search, a FastAPI endpoint, and tests. Search keeps the first record for each duplicate key.
-- Kept the bundled JSON as storage and avoided adding a database or URL rewriting.
-- Data loads once at API startup. Editing the JSON requires a server restart to refresh results.
+- Originally, city aliases and duplicate keys were case-sensitive, and experience parsing took the last number in a range.
+- Before AI assistance, manual edits covered two Bangalore spellings, took the minimum experience, and lowercased duplicate keys.
+- With AI assistance, alias matching now ignores case, and the feed gained newest-first search, a FastAPI endpoint, and tests.
+- The final review removed a redundant internship check and clarified names and documentation without changing feed behavior.
+- Kept the JSON dataset and avoided adding a database or rewriting tracking URLs.
+- Duplicates keep the first record in dataset order. Dataset edits require an API restart.
